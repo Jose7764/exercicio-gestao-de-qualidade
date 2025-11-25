@@ -46,14 +46,14 @@ public class AcaoCorretivaServiceIntegrationTest {
                 criticidade VARCHAR(50) NOT NULL,
                 status VARCHAR(50) NOT NULL,
                 tempoParadaHoras DECIMAL(10,2),
-                
+     
                 CONSTRAINT chk_criticidade_falha CHECK (
                     criticidade IN ('BAIXA','MEDIA','ALTA','CRITICA')
                 ),
                 CONSTRAINT chk_status_falha CHECK (
                     status IN ('ABERTA','EM_ANDAMENTO','RESOLVIDA')
                 ),
-                
+ 
                 CONSTRAINT fk_falha_equip FOREIGN KEY (equipamentoId)
                 REFERENCES Equipamento(id)
                 ON DELETE RESTRICT
